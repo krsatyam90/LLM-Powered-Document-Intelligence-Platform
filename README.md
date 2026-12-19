@@ -1,6 +1,20 @@
-# 🦙 RAG-LLaMA3
+# Document Intelligence
 
-Production-grade Retrieval-Augmented Generation with **INT4-quantised LLaMA-3**, FAISS vector search, streaming inference, and an RLHF feedback loop — deployed on AWS EC2.
+**Retrieval systems** · [Portfolio](https://github.com/krsatyam90/product-portfolio)
+
+When should a document assistant decline to answer?
+
+```mermaid
+flowchart LR
+  A["Question"] --> B["Retrieved passages"] --> C["Grounded answer"]
+  style A fill:#fff2cb,stroke:#87532c,color:#241d18
+  style B fill:#ffcfba,stroke:#a23f20,color:#241d18
+  style C fill:#28221e,stroke:#28221e,color:#ffffff
+```
+
+**Suggested evaluation** — Include unanswerable questions in the evaluation. Check citation support separately from answer fluency.
+
+Retrieval-Augmented Generation with **INT4-quantised LLaMA-3**, FAISS vector search, streaming inference, and an RLHF feedback loop — deployed on AWS EC2.
 
 ![Python](https://img.shields.io/badge/Python-3.11-green)
 ![LangChain](https://img.shields.io/badge/LangChain-0.2-blue)
