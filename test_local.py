@@ -11,3 +11,13 @@ def test_ui():
     assert c.get('/').status_code==200
     assert b'14 days' in c.post('/',data={'source':SAMPLE,'q':'refunds'}).data
     assert b'Unable to read' in c.post('/',data={'pdf':(io.BytesIO(b'bad'),'bad.pdf')}).data
+
+
+def test_review_before_generation(monkeypatch):
+    called = []
+    monkeypatch.setattr('local_app.generate', lambda *args: called.append(args))
+    response = app.test_client().post('/', data={
+        'q': 'refunds', 'source': 'Refunds within 14 days. Refunds within 30 days.',
+        'generate': 'on'})
+    assert b'days (14, 30)' in response.data
+    assert not called

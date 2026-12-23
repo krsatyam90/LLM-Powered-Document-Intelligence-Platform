@@ -2,3 +2,5 @@ Flask>=3.1,<4
 pypdf>=6.0,<7
 scikit-learn>=1.5,<2
 fastapi>=0.115,<0.130
+
+uvicorn>=0.30,<1

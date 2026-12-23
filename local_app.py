@@ -1,4 +1,5 @@
 """Local passage retrieval with optional generation using a local Ollama model."""
+from durations import differing_durations
 import io
 import json
 import os
@@ -64,7 +65,10 @@ def home():
             note = 'Review these passages against the question.' if matches else 'No matching evidence. Try a different term or a text PDF.'
         except Exception:
             note = 'Unable to read this document. Use a text PDF up to 60 pages or paste text.'
-        if matches and 'generate' in request.form:
+        differences = differing_durations(matches)
+        if differences:
+            note = 'Check the different time limits before answering. ' + ', '.join(differences)
+        elif matches and 'generate' in request.form:
             try:
                 note = 'Local model draft · '+generate(q,matches)
             except Exception:
